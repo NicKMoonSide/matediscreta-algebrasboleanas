@@ -142,3 +142,21 @@ table.tt tr.dim td{opacity:.35}
 
 .recipe .m .op{color:var(--lime)}
 .orgbg .gate{font-size:27px}.orgbg .mini{font-size:25px!important}.orgbg .analogy{font-size:25px!important}.orgbg .gate b{font-size:15px}
+
+/* ---------- comparacion (diapo 9) ---------- */
+.cmp2{display:flex;align-items:stretch;justify-content:center;gap:0;margin-top:34px}
+.cc{position:relative;flex:1;overflow:hidden;padding:28px 34px 30px;text-align:left;box-shadow:12px 12px 0 var(--ink)}
+.cc-lime{background:var(--lime);color:var(--ink)}
+.cc-ink{background:var(--ink);color:#fff;box-shadow:12px 12px 0 var(--lime)}
+.cc-sym{position:absolute;right:-6px;top:-44px;font:300px/1 "Archivo Black";opacity:.12;pointer-events:none}
+.cc-tag{display:inline-block;font:14px/1 "Archivo Black";letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;background:var(--ink);color:var(--lime)}
+.cc-ink .cc-tag{background:var(--lime);color:var(--ink)}
+.cc h3{font:26px/1.1 "Archivo Black";text-transform:uppercase;margin:14px 0 10px;letter-spacing:-.01em}
+.cc-f{font-size:32px;margin:6px 0 10px;padding:10px 14px;background:rgba(255,255,255,.55);border-left:8px solid var(--ink);white-space:normal}
+.cc-ink .cc-f{background:rgba(197,241,53,.12);border-left-color:var(--lime);color:#fff}
+.cc-d{font-size:25px;line-height:1.15;margin:0 0 16px}
+.cc-pills{display:flex;flex-direction:column;gap:10px}
+.cc-pills span{display:flex;align-items:center;gap:12px;font-size:23px;line-height:1.1}
+.cc-pills b{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:22px "Archivo Black";background:var(--ink);color:var(--lime)}
+.cc-ink .cc-pills b{background:var(--lime);color:var(--ink)}
+.cc-vs{flex:none;align-self:center;width:74px;height:74px;margin:0 -16px;z-index:2;border-radius:50%;background:#ff7a1a;color:var(--ink);border:5px solid var(--paper);display:flex;align-items:center;justify-content:center;font:44px "Archivo Black"}

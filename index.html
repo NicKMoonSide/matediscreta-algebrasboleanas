@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -223,33 +223,35 @@
 <!-- 9 COMPARACION -->
 <section data-background-color="#f6f6f2">
   <div class="pad" style="padding-bottom:20px">
-    <div class="chip rise">Comparación</div>
-    <h2 class="t-mid rise d1" style="font-size:52px">Misma función, dos descripciones.</h2>
-    <div class="cmp" style="margin-top:22px">
-      <div class="fragment up" data-fragment-index="1" style="background:var(--lime)">
-        <p style="font:18px 'Archivo Black';text-transform:uppercase">Forma disyuntiva normal</p>
-        <p class="m" style="font-size:30px;margin:6px 0">m_1 ∨ m_2 ∨ · · · ∨ m_k</p>
-        <p style="font-size:25px;line-height:1.15">OR de mintérminos (AND de <span class="m">y_j</span>). Un término por cada renglón con salida <b>1</b>. Barra donde el valor es <b>0</b>.</p>
+    <div class="chip rise">Comparaci&oacute;n</div>
+    <h2 class="t-mid rise d1" style="font-size:52px">Misma funci&oacute;n, dos descripciones.</h2>
+    <div class="cmp2">
+      <div class="cc cc-lime fragment up" data-fragment-index="1">
+        <div class="cc-sym">&or;</div>
+        <div class="cc-tag">Forma 1</div>
+        <h3>Forma disyuntiva normal</h3>
+        <p class="m cc-f">m_1 &or; m_2 &or; &hellip; &or; m_k</p>
+        <p class="cc-d">OR de mint&eacute;rminos, cada uno un AND de <span class="m">y_j</span>.</p>
+        <div class="cc-pills">
+          <span><b>1</b> un t&eacute;rmino por cada rengl&oacute;n con salida 1</span>
+          <span><b>0</b> barra donde el valor es 0</span>
+        </div>
       </div>
-      <div class="fragment up" data-fragment-index="2" style="background:var(--ink);color:#fff">
-        <p style="font:18px 'Archivo Black';text-transform:uppercase;color:var(--lime)">Forma conjuntiva normal</p>
-        <p class="m" style="font-size:30px;margin:6px 0;color:#fff">M_1 ∧ M_2 ∧ · · · ∧ M_k</p>
-        <p style="font-size:25px;line-height:1.15">AND de maxtérminos (OR de <span class="m">y_j</span>). Un término por cada renglón con salida <b>0</b>. Barra donde el valor es <b>1</b>.</p>
-      </div>
-    </div>
-    <div class="cols" style="margin-top:20px;align-items:center">
-      <div class="col" style="flex:1.25">
-        <p style="font:16px 'Archivo Black';text-transform:uppercase;letter-spacing:.05em">Con el OR-exclusivo (tabla 11.4.1)</p>
-        <p class="m fragment up" data-fragment-index="3" style="font-size:33px;white-space:normal">x_1 ⊕ x_2 = (x_1 ∧ ~x_2) ∨ (~x_1 ∧ x_2)</p>
-        <p class="m fragment up" data-fragment-index="4" style="font-size:33px;white-space:normal">x_1 ⊕ x_2 = (~x_1 ∨ ~x_2) ∧ (x_1 ∨ x_2)</p>
-        <p class="fragment up" data-fragment-index="4" style="font-size:21px;opacity:.7">La segunda sale de los renglones (1,1) y (0,0), donde la salida es 0.</p>
-      </div>
-      <div class="col" style="flex:.9">
-        <div class="analogy fragment up" data-fragment-index="5" style="margin:0;font-size:25px"><b>Analogía</b>Un club. Disyuntiva: la <u>lista de invitados</u>. Conjuntiva: la <u>lista de vetados</u> (entra quien no coincide con ninguna).</div>
+      <div class="cc-vs fragment pop" data-fragment-index="2">=</div>
+      <div class="cc cc-ink fragment up" data-fragment-index="2">
+        <div class="cc-sym">&and;</div>
+        <div class="cc-tag">Forma 2</div>
+        <h3>Forma conjuntiva normal</h3>
+        <p class="m cc-f">M_1 &and; M_2 &and; &hellip; &and; M_k</p>
+        <p class="cc-d">AND de maxt&eacute;rminos, cada uno un OR de <span class="m">y_j</span>.</p>
+        <div class="cc-pills">
+          <span><b>0</b> un t&eacute;rmino por cada rengl&oacute;n con salida 0</span>
+          <span><b>1</b> barra donde el valor es 1</span>
+        </div>
       </div>
     </div>
   </div>
-  <div class="src">Fuente · págs. 488–491 · tabla 11.4.1, ejemplo 11.4.8 y (11.4.7)</div>
+  <div class="src">Fuente &middot; p&aacute;gs. 488-491 &middot; (11.4.7)</div>
 </section>
 
 <!-- 10 REPASO -->
