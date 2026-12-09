@@ -1,0 +1,336 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Funciones booleanas · Johnsonbaugh 11.4</title>
+<link rel="stylesheet" href="vendor/reveal.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1 PORTADA -->
+<section data-background-color="#c5f135" class="limebg">
+  <div class="bits" id="bits"></div>
+  <div class="vtext"><span class="rise">11.4</span></div>
+  <div class="pad" style="left:190px;display:flex;flex-direction:column;justify-content:center">
+    <div class="chip rise" style="align-self:flex-start">Capítulo 11 · Álgebras booleanas y circuitos combinatorios</div>
+    <h1 class="t-big rise d1" style="font-size:112px">.Funciones<br>booleanas.</h1>
+    <div class="bar" style="height:10px;background:var(--ink);width:520px;margin:30px 0 22px"></div>
+    <p class="rise d3" style="font-size:38px;line-height:1.1;max-width:760px">Función booleana, mintérminos, maxtérminos y las formas normales disyuntiva y conjuntiva.</p>
+    <p class="rise d4" style="font-size:24px;margin-top:26px;opacity:.8">Matemáticas discretas, 6.ª ed. · Richard Johnsonbaugh · secciones 11.1 y 11.4</p>
+  </div>
+  <aside class="notes">Cada diapositiva marca con «Del libro» lo que está en el texto y con «Analogía» lo que es una imagen para entenderlo.</aside>
+</section>
+
+<!-- 2 AVISO NARANJA: EXPRESIONES BOOLEANAS -->
+<section data-background-color="#ff7a1a" class="orgbg">
+  <div class="hazard"></div>
+  <div class="pad" style="padding-top:44px">
+    <div class="chip rise">⚠ Aviso importante · antes de empezar</div>
+    <h2 class="t-mid rise d1" style="font-size:54px">Expresiones booleanas.</h2>
+    <div class="cols" style="margin-top:16px;gap:34px">
+      <div class="col" style="flex:1">
+        <div class="book fragment up" data-fragment-index="1" data-l="Del libro · def. 11.1.1 a 11.1.3" style="margin-top:10px">
+          <div class="gate"><b>AND</b><span class="m">x_1 ∧ x_2</span> vale 1 si <span class="m">x_1 = 1</span> y <span class="m">x_2 = 1</span></div>
+          <div class="gate"><b>OR</b><span class="m">x_1 ∨ x_2</span> vale 1 si <span class="m">x_1 = 1</span> o <span class="m">x_2 = 1</span></div>
+          <div class="gate"><b>NOT</b><span class="m">~x</span> vale 1 si <span class="m">x = 0</span>, y 0 si <span class="m">x = 1</span></div>
+        </div>
+        <div class="book fragment up" data-fragment-index="2" data-l="Del libro · def. 11.1.9 (recursiva)" style="margin-top:26px">
+          <p class="mini">Base: <span class="m">0, 1, x_1, . . . , x_n</span> son expresiones booleanas.</p>
+          <p class="mini" style="margin-top:6px">Si <span class="m">X_1</span> y <span class="m">X_2</span> lo son, también lo son:</p>
+          <p class="m" style="font-size:25px;margin-top:4px">(X_1),&nbsp; ~X_1,&nbsp; X_1 ∨ X_2,&nbsp; X_1 ∧ X_2</p>
+        </div>
+      </div>
+      <div class="col" style="flex:1.1">
+        <div class="book fragment up" data-fragment-index="3" data-l="Cómo se denota" style="margin-top:10px">
+          <p class="mini"><span class="m">X = X(x_1, . . . , x_n)</span> : expresión booleana en los símbolos <span class="m">x_1, . . . , x_n</span>.</p>
+          <p class="mini" style="margin-top:5px">Literal: cualquier <span class="m">x</span> o <span class="m">~x</span>. Valor: <span class="m">X(a_1, . . . , a_n)</span>, con cada <span class="m">a_i</span> en {0, 1}. Sin paréntesis, ∧ se evalúa antes que ∨.</p>
+        </div>
+        <div class="analogy fragment up" data-fragment-index="4" style="margin-top:22px;font-size:22px;padding:14px 20px"><b>Analogía y ejemplo (11.1.1)</b>Piezas de Lego: las piezas base son 0, 1 y las variables; ∧, ∨ y la barra son los conectores. Todo lo armado así es una expresión. Una luz de emergencia: <span class="m">y = ~[(x_1 ∧ x_2) ∨ x_3]</span> se apaga si se pulsan a la vez los botones <span class="m">x_1</span> y <span class="m">x_2</span>, o si la llave <span class="m">x_3</span> está puesta.
+          <div class="m fragment up" data-fragment-index="5" style="font-size:25px;margin-top:8px;color:var(--lime)">X(1, 0, 0) = ~[(1 ∧ 0) ∨ 0] = ~[0 ∨ 0] = ~0 = 1</div>
+          <div class="fragment up" data-fragment-index="5" style="font-size:20px;opacity:.85;margin-top:2px">Botón 1 pulsado, botón 2 no, sin llave: la luz sigue encendida.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="src" style="color:var(--ink)">Fuente · págs. 471–474 · definiciones 11.1.1 a 11.1.3 y 11.1.9 · ejemplos 11.1.8 y 11.1.11</div>
+  <aside class="notes">Esta lámina es el prerrequisito. Se revela por clics: compuertas, definición recursiva, notación X(x_1,...,x_n), y el ejemplo numérico del libro.</aside>
+</section>
+
+<!-- 3 FUNCION BOOLEANA -->
+<section data-background-color="#0e0e0e" class="dark">
+  <div class="pad">
+    <div class="chip rise">01 · Definición 11.4.1 y ejemplo 11.4.3</div>
+    <h2 class="t-mid rise d1" style="font-size:50px">¿Qué es una función booleana?</h2>
+    <div class="cols" style="margin-top:22px;align-items:flex-start">
+      <div class="col" style="flex:1.05">
+        <div class="book fragment up" data-fragment-index="1" data-l="Del libro" style="margin-top:6px">
+          <p style="font-size:25px;line-height:1.2">Sea <span class="m">X(x_1, . . . , x_n)</span> una expresión booleana. Una función <span class="m">f</span> de la forma</p>
+          <p class="m xl-f" style="text-align:center;margin:8px 0;font-size:44px">f(x_1, . . . , x_n) = X(x_1, . . . , x_n)</p>
+          <p style="font-size:25px">se llama <b class="lime">función booleana</b>.</p>
+        </div>
+        <p class="lead fragment up" data-fragment-index="2" style="font-size:27px;margin-top:16px;max-width:none">Dicho simple: una función <span class="m">f: Z_2^n → Z_2</span> que se puede <b>escribir con una expresión booleana</b>.</p>
+        <div class="analogy fragment up" data-fragment-index="3" style="font-size:24px;padding:14px 22px"><b>Analogía</b>La expresión es la <u>receta</u>; la función es el <u>plato</u> (la tabla de resultados). Si hay una receta que reproduce todo el plato, la función es booleana.</div>
+      </div>
+      <div class="col" style="flex:.8">
+        <p class="m fragment up" data-fragment-index="4" style="font-size:36px;color:#fff">f(x_1, x_2, x_3) = x_1 ∧ (~x_2 ∨ x_3)</p>
+        <table class="tt" data-head="x_1|x_2|x_3|f(x_1, x_2, x_3)" data-rows="1 1 1|1;1 1 0|0;1 0 1|1;1 0 0|1;0 1 1|0;0 1 0|0;0 0 1|0;0 0 0|0" data-fr="1:5,3:6,4:7"></table>
+        <p class="fragment up" data-fragment-index="5" style="font-size:21px;opacity:.85;margin-top:8px">Ejemplo 11.4.3: vale 1 solo si <span class="m">x_1 = 1</span> y además <span class="m">~x_2</span> o <span class="m">x_3</span> vale 1.</p>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente · pág. 488 · definición 11.4.1 y ejemplo 11.4.3</div>
+</section>
+
+<!-- 4 COMO SE OBTIENE -->
+<section data-background-color="#c5f135" class="limebg">
+  <div class="vtext" style="background:var(--ink)"><span style="color:var(--lime)">¿CÓMO?</span></div>
+  <div class="pad" style="left:190px;padding-top:44px">
+    <div class="chip rise">02 · Cómo se obtiene · ejemplo 11.4.4</div>
+    <h2 class="t-mid rise d1" style="font-size:50px">De la tabla a la fórmula.</h2>
+    <div class="book fragment up" data-fragment-index="1" data-l="Del libro · Teorema 11.4.6" style="margin-top:22px;font-size:24px;line-height:1.18">Si <span class="m">f: Z_2^n → Z_2</span>, entonces <b>f es una función booleana</b>: toda tabla lógica tiene su fórmula.</div>
+    <div class="recipe fragment up" data-fragment-index="2">
+      <div><b>Paso 1</b>Mira los renglones con salida 1.</div>
+      <div><b>Paso 2</b>Forma <span class="m">x_1 ∧ x_2 ∧ x_3</span> y pon barra a cada <span class="m">x_i</span> que valga 0.</div>
+      <div><b>Paso 3</b>Une todos los términos con ∨.</div>
+    </div>
+    <div class="cols" style="gap:26px;align-items:flex-start;margin-top:4px">
+      <div class="col" style="flex:.55">
+        <table class="tt" data-head="x_1|x_2|x_3|f(x_1, x_2, x_3)" data-rows="1 1 1|1;1 1 0|0;1 0 1|0;1 0 0|1;0 1 1|0;0 1 0|1;0 0 1|0;0 0 0|0" data-fr="1:3,4:4,6:5" style="font-size:24px"></table>
+      </div>
+      <div class="col" style="flex:1">
+        <div class="fragment slide-l" data-fragment-index="3"><span class="m" style="font-size:25px">(11.4.1) &nbsp;x_1 ∧ x_2 ∧ x_3</span></div>
+        <div class="fragment slide-l" data-fragment-index="4" style="margin-top:6px"><span class="m" style="font-size:25px">(11.4.2) &nbsp;x_1 ∧ ~x_2 ∧ ~x_3</span></div>
+        <div class="fragment slide-l" data-fragment-index="5" style="margin-top:6px"><span class="m" style="font-size:25px">(11.4.3) &nbsp;~x_1 ∧ x_2 ∧ ~x_3</span></div>
+        <div class="book fragment up" data-fragment-index="6" data-l="(11.4.4) unir con ∨" style="margin-top:20px"><p class="m" style="font-size:22px;white-space:normal;line-height:1.3">f(x_1, x_2, x_3) = (x_1 ∧ x_2 ∧ x_3) ∨ (x_1 ∧ ~x_2 ∧ ~x_3) ∨ (~x_1 ∧ x_2 ∧ ~x_3)</p></div>
+        <p class="fragment up" data-fragment-index="7" style="font-size:20px;margin-top:8px;line-height:1.1"><b>Analogía:</b> cada renglón con 1 es una cerradura con su combinación; la fórmula es un llavero y basta una llave para que la salida sea 1.</p>
+      </div>
+    </div>
+  </div>
+  <div class="src" style="left:220px">Fuente · págs. 489–490 · ejemplo 11.4.4 y Teorema 11.4.6</div>
+</section>
+
+<!-- 5 MINTERMINO -->
+<section data-background-color="#f6f6f2">
+  <div class="pad">
+    <div class="chip rise">03 · Mintérminos</div>
+    <h2 class="t-big rise d1" style="font-size:62px">¿Qué es un mintérmino?</h2>
+    <div class="cols" style="margin-top:26px">
+      <div class="col" style="flex:1.1">
+        <div class="book fragment up" data-fragment-index="1" data-l="Del libro · def. 11.4.5">
+          <p style="font-size:27px;line-height:1.2">Un <b>mintérmino</b> en los símbolos <span class="m">x_1, . . . , x_n</span> es una expresión booleana de la forma</p>
+          <p class="m xl-f" style="text-align:center;margin:6px 0">y_1 ∧ y_2 ∧ · · · ∧ y_n</p>
+          <p style="font-size:27px">donde cada <span class="m">y_i</span> es <span class="m">x_i</span> o <span class="m">~x_i</span>.</p>
+        </div>
+        <p class="lead fragment up" data-fragment-index="2" style="font-size:28px;margin-top:16px;max-width:none">Del Teorema 11.4.6: <span class="m">y_j = x_j</span> si <span class="m">a_j = 1</span> y <span class="m">y_j = ~x_j</span> si <span class="m">a_j = 0</span>. Además <span class="m">m_i(A) = 1</span> si <span class="m">A = A_i</span> y <span class="m">0</span> si <span class="m">A ≠ A_i</span>.</p>
+      </div>
+      <div class="col fragment up" data-fragment-index="3" style="flex:.9">
+        <div class="chip" style="margin:0">Pruébalo · haz clic en los interruptores</div>
+        <p class="m big-f" style="margin:12px 0 0">x_1 ∧ ~x_2 ∧ ~x_3</p>
+        <div class="lock" id="lock">
+          <div class="sw" data-i="0"><b>0</b><small>x1</small></div>
+          <div class="sw" data-i="1"><b>0</b><small>x2</small></div>
+          <div class="sw" data-i="2"><b>0</b><small>x3</small></div>
+          <div class="lamp" id="lamp">0</div>
+        </div>
+        <p style="font-size:23px;opacity:.75">Solo se enciende con una combinación: la del cuarto renglón del ejemplo 11.4.4.</p>
+        <div class="analogy fragment up" data-fragment-index="4" style="font-size:22px;margin-top:10px;padding:12px 20px"><b>Analogía</b>Un candado de combinación: de 8 claves posibles solo una lo abre. Un mintérmino «reconoce» un único renglón de la tabla.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente · págs. 489–490 · definición 11.4.5 y Teorema 11.4.6</div>
+</section>
+
+<!-- 6 FND + EJERCICIO SIMPLE -->
+<section data-background-color="#0e0e0e" class="dark">
+  <div class="pad">
+    <div class="chip rise">04 · Forma disyuntiva normal · ejercicio simple</div>
+    <h2 class="t-mid rise d1" style="font-size:50px">Un OR de mintérminos.</h2>
+    <div class="cols" style="margin-top:20px;align-items:flex-start">
+      <div class="col" style="flex:1">
+        <div class="book fragment up" data-fragment-index="1" data-l="Del libro · def. 11.4.7 · (11.4.5)" style="margin-top:8px">
+          <p class="m" style="font-size:36px;text-align:center">f = m_1 ∨ m_2 ∨ · · · ∨ m_k</p>
+          <p style="font-size:23px;line-height:1.18;margin-top:6px">Cada <span class="m">m_i</span> es el mintérmino de un elemento <span class="m">A_i</span> de <span class="m">Z_2^n</span> con <span class="m">f(A_i) = 1</span>. Si f es idénticamente cero, es <span class="m">0</span>.</p>
+        </div>
+        <div class="analogy fragment up" data-fragment-index="2" style="font-size:23px;padding:14px 22px"><b>Analogía</b>Una <u>lista de invitados</u>: cada mintérmino es un nombre. Si tu combinación está en la lista, la salida es 1; si no, 0.</div>
+        <p class="fragment up" data-fragment-index="2" style="font-size:20px;margin-top:10px;opacity:.85">Por qué funciona: si A es algún <span class="m">A_i</span>, ese <span class="m">m_i(A) = 1</span> y el OR vale 1. Si no, todos valen 0 y el OR vale 0.</p>
+      </div>
+      <div class="col" style="flex:1">
+        <div class="chip" style="margin:0 0 4px;background:#ff7a1a;color:var(--ink)">Ejercicio simple · 2 variables (ejercicio 2, pág. 491)</div>
+        <table class="tt" data-head="x|y|f(x, y)" data-rows="1 1|0;1 0|1;0 1|0;0 0|1" data-fr="2:3,4:4" style="font-size:26px"></table>
+        <div class="fragment slide-l" data-fragment-index="3" style="margin-top:10px"><span class="m" style="font-size:27px">renglón (1,0) → x ∧ ~y</span></div>
+        <div class="fragment slide-l" data-fragment-index="4" style="margin-top:4px"><span class="m" style="font-size:27px">renglón (0,0) → ~x ∧ ~y</span></div>
+        <div class="book fragment up" data-fragment-index="5" data-l="Resultado" style="margin-top:20px;color:var(--lime)"><p class="m" style="font-size:30px;white-space:normal">f(x, y) = (x ∧ ~y) ∨ (~x ∧ ~y)</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente · pág. 490–491 · definición 11.4.7 y ejercicio 2</div>
+</section>
+
+<!-- 7 MAXTERMINO -->
+<section data-background-color="#f6f6f2">
+  <div class="pad">
+    <div class="chip rise">05 · Maxtérminos</div>
+    <h2 class="t-big rise d1" style="font-size:70px">El dual:<br>el maxtérmino.</h2>
+    <div class="cols" style="margin-top:26px">
+      <div class="col">
+        <div class="book fragment up" data-fragment-index="1" data-l="Del libro · (11.4.8)">
+          <p style="font-size:26px;line-height:1.2">El Teorema 11.4.6 tiene un dual. Un término de la forma</p>
+          <p class="m xl-f" style="text-align:center;margin:6px 0">y_1 ∨ · · · ∨ y_n</p>
+          <p style="font-size:26px;line-height:1.2">donde <span class="m">y_j</span> es <span class="m">x_j</span> o <span class="m">~x_j</span>, se llama <b>maxtérmino</b>.</p>
+        </div>
+        <div class="book fragment up" data-fragment-index="2" data-l="Del libro · def. 11.3.8 · dual" style="font-size:25px;line-height:1.2;margin-top:28px">El dual se obtiene sustituyendo 0 por 1, 1 por 0, y intercambiando las dos operaciones (∧ con ∨).</div>
+      </div>
+      <div class="col">
+        <div class="chip fragment up" data-fragment-index="3" style="margin:0">Aplicando la dualidad (ejercicio 24)</div>
+        <div class="step fragment up" data-fragment-index="3" style="margin-top:14px"><div class="num" style="color:var(--ink)">1</div><p style="font-size:26px">Toma los renglones con <b>salida 0</b>.</p></div>
+        <div class="step fragment up" data-fragment-index="4"><div class="num" style="color:var(--ink)">2</div><p style="font-size:26px">Forma <span class="m">x_1 ∨ x_2 ∨ x_3</span> y pon barra a cada <span class="m">x_i</span> que valga <b>1</b>.</p></div>
+        <div class="analogy fragment up" data-fragment-index="5" style="font-size:25px;margin-top:10px"><b>Analogía</b>Un guardia de seguridad con una sola orden: «detener a esta combinación». Es el único renglón donde su resultado es 0.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente · pág. 491 · (11.4.7), (11.4.8) · definición 11.3.8 · ejercicio 24 (pág. 493)</div>
+</section>
+
+<!-- 8 FNC + EJERCICIO SIMPLE -->
+<section data-background-color="#c5f135" class="limebg">
+  <div class="pad">
+    <div class="chip rise">05 · Forma conjuntiva normal · ejercicio simple</div>
+    <h2 class="t-mid rise d1" style="font-size:50px">Un AND de maxtérminos.</h2>
+    <div class="cols" style="margin-top:20px;align-items:flex-start">
+      <div class="col" style="flex:1">
+        <div class="book fragment up" data-fragment-index="1" data-l="Del libro · (11.4.7)" style="margin-top:8px">
+          <p class="m" style="font-size:36px;text-align:center">f = M_1 ∧ M_2 ∧ · · · ∧ M_k</p>
+          <p style="font-size:23px;line-height:1.18;margin-top:6px">Cada <span class="m">M_i</span> es un maxtérmino <span class="m">y_1 ∨ · · · ∨ y_n</span>. A esta representación se le llama <b>forma conjuntiva normal</b>.</p>
+        </div>
+        <div class="analogy fragment up" data-fragment-index="2" style="font-size:23px;padding:14px 22px"><b>Analogía</b>Un portero con varias reglas de veto: para entrar debes pasar <u>todos</u> los controles. Cada maxtérmino veta un solo renglón, aquel donde <span class="m">f = 0</span>.</div>
+        <p class="fragment up" data-fragment-index="2" style="font-size:20px;margin-top:10px">Disyuntiva: lista de <b>invitados</b> (filas con 1). Conjuntiva: lista de <b>vetados</b> (filas con 0).</p>
+      </div>
+      <div class="col" style="flex:1">
+        <div class="chip" style="margin:0 0 4px;background:#ff7a1a;color:var(--ink)">Ejercicio simple · 2 variables (ejercicio 1, pág. 491)</div>
+        <table class="tt" data-head="x|y|f(x, y)" data-rows="1 1|1;1 0|0;0 1|1;0 0|1" data-fr="2:3z" style="font-size:26px"></table>
+        <div class="fragment slide-l" data-fragment-index="3" style="margin-top:10px"><span class="m" style="font-size:27px">único renglón con 0: (1,0)</span></div>
+        <div class="fragment slide-l" data-fragment-index="4" style="margin-top:4px"><span class="m" style="font-size:27px">x vale 1 → ~x &nbsp;·&nbsp; y vale 0 → y</span></div>
+        <div class="book fragment up" data-fragment-index="5" data-l="Resultado: un solo maxtérmino" style="margin-top:20px"><p class="m" style="font-size:32px;white-space:normal">f(x, y) = ~x ∨ y</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente · págs. 491 y 493 · (11.4.7), ejercicios 1 y 24</div>
+</section>
+
+<!-- 9 COMPARACION -->
+<section data-background-color="#f6f6f2">
+  <div class="pad" style="padding-bottom:20px">
+    <div class="chip rise">Comparación</div>
+    <h2 class="t-mid rise d1" style="font-size:52px">Misma función, dos descripciones.</h2>
+    <div class="cmp" style="margin-top:22px">
+      <div class="fragment up" data-fragment-index="1" style="background:var(--lime)">
+        <p style="font:18px 'Archivo Black';text-transform:uppercase">Forma disyuntiva normal</p>
+        <p class="m" style="font-size:30px;margin:6px 0">m_1 ∨ m_2 ∨ · · · ∨ m_k</p>
+        <p style="font-size:25px;line-height:1.15">OR de mintérminos (AND de <span class="m">y_j</span>). Un término por cada renglón con salida <b>1</b>. Barra donde el valor es <b>0</b>.</p>
+      </div>
+      <div class="fragment up" data-fragment-index="2" style="background:var(--ink);color:#fff">
+        <p style="font:18px 'Archivo Black';text-transform:uppercase;color:var(--lime)">Forma conjuntiva normal</p>
+        <p class="m" style="font-size:30px;margin:6px 0;color:#fff">M_1 ∧ M_2 ∧ · · · ∧ M_k</p>
+        <p style="font-size:25px;line-height:1.15">AND de maxtérminos (OR de <span class="m">y_j</span>). Un término por cada renglón con salida <b>0</b>. Barra donde el valor es <b>1</b>.</p>
+      </div>
+    </div>
+    <div class="cols" style="margin-top:20px;align-items:center">
+      <div class="col" style="flex:1.25">
+        <p style="font:16px 'Archivo Black';text-transform:uppercase;letter-spacing:.05em">Con el OR-exclusivo (tabla 11.4.1)</p>
+        <p class="m fragment up" data-fragment-index="3" style="font-size:33px;white-space:normal">x_1 ⊕ x_2 = (x_1 ∧ ~x_2) ∨ (~x_1 ∧ x_2)</p>
+        <p class="m fragment up" data-fragment-index="4" style="font-size:33px;white-space:normal">x_1 ⊕ x_2 = (~x_1 ∨ ~x_2) ∧ (x_1 ∨ x_2)</p>
+        <p class="fragment up" data-fragment-index="4" style="font-size:21px;opacity:.7">La segunda sale de los renglones (1,1) y (0,0), donde la salida es 0.</p>
+      </div>
+      <div class="col" style="flex:.9">
+        <div class="analogy fragment up" data-fragment-index="5" style="margin:0;font-size:25px"><b>Analogía</b>Un club. Disyuntiva: la <u>lista de invitados</u>. Conjuntiva: la <u>lista de vetados</u> (entra quien no coincide con ninguna).</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Fuente · págs. 488–491 · tabla 11.4.1, ejemplo 11.4.8 y (11.4.7)</div>
+</section>
+
+<!-- 10 REPASO -->
+<section data-background-color="#c5f135" class="limebg">
+  <div class="pad">
+    <div class="chip rise">Repaso · preguntas de la pág. 491</div>
+    <h2 class="t-mid rise d1" style="font-size:54px">¿Preguntas? Lo esencial en siete respuestas.</h2>
+    <div class="rev">
+      <div class="fragment up" data-fragment-index="1"><b>¿Qué es una función booleana?</b>Una función <span class="m">f(x_1,…,x_n) = X(x_1,…,x_n)</span> con X expresión booleana.</div>
+      <div class="fragment up" data-fragment-index="2"><b>¿Qué es un mintérmino?</b><span class="m">y_1 ∧ · · · ∧ y_n</span>, con <span class="m">y_i</span> igual a <span class="m">x_i</span> o <span class="m">~x_i</span>.</div>
+      <div class="fragment up" data-fragment-index="3"><b>¿Forma disyuntiva normal?</b><span class="m">f = m_1 ∨ · · · ∨ m_k</span> (11.4.5).</div>
+      <div class="fragment up" data-fragment-index="4"><b>¿Cómo se obtiene?</b>Un mintérmino por cada renglón con salida 1, unidos con ∨.</div>
+      <div class="fragment up" data-fragment-index="5"><b>¿Qué es un maxtérmino?</b><span class="m">y_1 ∨ · · · ∨ y_n</span>, con <span class="m">y_j</span> igual a <span class="m">x_j</span> o <span class="m">~x_j</span>.</div>
+      <div class="fragment up" data-fragment-index="6"><b>¿Forma conjuntiva normal?</b><span class="m">f = M_1 ∧ · · · ∧ M_k</span> (11.4.7).</div>
+      <div class="fragment up" data-fragment-index="7" style="grid-column:1/3"><b>¿Define el OR-exclusivo?</b>La función de la tabla 11.4.1: vale 1 cuando <span class="m">x_1</span> y <span class="m">x_2</span> son distintos.</div>
+    </div>
+  </div>
+  <div class="src">Fuente · pág. 491 · sección de ejercicios de repaso</div>
+</section>
+
+</div></div>
+
+<script src="vendor/reveal.js"></script>
+<script src="vendor/notes.js"></script>
+<script>
+/* ---- notación: x_1 -> x con subíndice, ~x_1 -> x con barra, operadores ---- */
+function fmt(s){
+  s=s.replace(/Z_2\^(\w)/g,'Z<span class="stk"><b style="font-weight:400">$1</b><b style="font-weight:400">2</b></span>');
+  s=s.replace(/~\[([^\]]*)\]/g,'<span class="n">$1</span>');
+  s=s.replace(/(~?)([A-Za-z])_(\w)/g,(m,b,l,i)=>'<span>'+(b?'<span class="n">'+l+'</span>':l)+'<sub>'+i+'</sub></span>');
+  s=s.replace(/~([A-Za-z0-9])/g,'<span class="n">$1</span>');
+  s=s.replace(/[∧∨⊕]/g,o=>'<span class="op">'+o+'</span>');
+  s=s.replace(/ = /g,'<span class="eq">=</span>');
+  return s;
+}
+document.querySelectorAll('.m').forEach(e=>{e.innerHTML=fmt(e.innerHTML)});
+
+/* ---- tablas lógicas con renglones animados ---- */
+document.querySelectorAll('table.tt').forEach(t=>{
+  const heads=t.dataset.head.split('|');
+  const fr={};(t.dataset.fr||'').split(',').filter(Boolean).forEach(p=>{const [r,i]=p.split(':');fr[+r]=i;});
+  let h='<thead><tr>'+heads.map(x=>'<th class="m" style="font-weight:400">'+fmt(x)+'</th>').join('')+'</tr></thead><tbody>';
+  t.dataset.rows.split(';').forEach((row,k)=>{
+    const [ins,out]=row.split('|');
+    const cells=ins.split(' ').concat([out]);
+    const f=fr[k+1];
+    const z=f&&String(f).endsWith('z');
+    const idx=f?parseInt(f):0;
+    h+='<tr'+(f?' class="fragment rowhl'+(z?' zero':'')+'" data-fragment-index="'+idx+'"':'')+'>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+  });
+  t.innerHTML=h+'</tbody>';
+});
+
+/* ---- candado interactivo (mintérmino x1 ∧ ~x2 ∧ ~x3) ---- */
+(function(){
+  const sw=[...document.querySelectorAll('#lock .sw')],lamp=document.getElementById('lamp'),v=[0,0,0];
+  sw.forEach((s,i)=>s.addEventListener('click',()=>{
+    v[i]^=1;s.classList.toggle('on',!!v[i]);s.querySelector('b').textContent=v[i];
+    const out=(v[0]&&!v[1]&&!v[2])?1:0;lamp.textContent=out;lamp.classList.toggle('on',!!out);
+  }));
+})();
+
+/* ---- bits flotantes en la portada ---- */
+(function(){
+  const b=document.getElementById('bits');
+  for(let i=0;i<22;i++){const e=document.createElement('i');e.textContent=Math.random()>.5?'1':'0';
+    e.style.left=(Math.random()*100)+'%';e.style.fontSize=(30+Math.random()*70)+'px';
+    e.style.animationDuration=(9+Math.random()*14)+'s';e.style.animationDelay=(-Math.random()*20)+'s';b.appendChild(e);}
+})();
+
+Reveal.initialize({
+  width:1280,height:720,margin:0,minScale:.2,maxScale:2,
+  hash:true,slideNumber:'c/t',progress:true,controls:true,
+  transition:'slide',transitionSpeed:'default',backgroundTransition:'fade',
+  fragments:true,plugins:[RevealNotes]
+});
+</script>
+</body>
+</html>
+
+
+
+
+
